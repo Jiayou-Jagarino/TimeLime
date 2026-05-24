@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DummySaaS - Project Manager</title>
+    <!-- TimeLime zero-config tracker injected here -->
+    <script src="http://localhost:5173/timelime.js" data-api-key="lime_dev_key"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            min-height: 100vh;
+        }
+        .nav {
+            background: #fff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        .nav .logo { font-weight: 700; font-size: 1.2rem; color: #6366f1; }
+        .nav a {
+            text-decoration: none;
+            color: #6b7280;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .main { padding: 2rem 4rem; }
+        h1 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .project-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+        .project-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .project-card h3 { margin-bottom: 0.5rem; font-size: 1rem; }
+        .project-card p { font-size: 0.85rem; color: #9ca3af; }
+        .cta-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .btn-primary { background: #6366f1; color: white; }
+        .btn-secondary { background: #fff; border: 1px solid #e5e7eb; color: #374151; }
+        .invite-section {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            max-width: 480px;
+        }
+        .invite-section h3 { margin-bottom: 1rem; }
+        .invite-section input {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <span class="logo">ProjectFlow</span>
+        <a onclick="document.getElementById('status').textContent='Navigated to Dashboard'">Dashboard</a>
+        <a onclick="document.getElementById('status').textContent='Navigated to Settings'">Settings</a>
+        <a onclick="document.getElementById('status').textContent='Navigated to Integrations'">Integrations</a>
+    </nav>
+    <main class="main">
+        <h1>Your Projects</h1>
+        <div class="cta-bar">
+            <button class="btn btn-primary" onclick="document.getElementById('status').textContent='Created new project!'">New Project</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('status').textContent='Opened import wizard'">Import Data</button>
+        </div>
+        <div class="project-grid">
+            <div class="project-card" onclick="document.getElementById('status').textContent='Opened Q3 Campaign'">
+                <h3>Q3 Marketing Campaign</h3>
+                <p>Last edited 2h ago · 3 members</p>
+            </div>
+            <div class="project-card" onclick="document.getElementById('status').textContent='Opened Product Roadmap'">
+                <h3>Product Roadmap</h3>
+                <p>Last edited 1d ago · 7 members</p>
+            </div>
+            <div class="project-card" onclick="document.getElementById('status').textContent='Opened API Docs'">
+                <h3>API Documentation</h3>
+                <p>Last edited 3d ago · 2 members</p>
+            </div>
+        </div>
+        <div class="invite-section">
+            <h3>Invite Team Member</h3>
+            <input type="email" placeholder="colleague@company.com" id="invite-email" />
+            <button class="btn btn-primary" onclick="document.getElementById('status').textContent='Invite sent to ' + document.getElementById('invite-email').value">Send Invite</button>
+        </div>
+        <br/>
+        <p id="status" style="color:#9ca3af; font-size:0.85rem;">Perform actions above. TimeLime is watching.</p>
+    </main>
+</body>
+</html>
